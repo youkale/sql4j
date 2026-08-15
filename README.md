@@ -1,3 +1,7 @@
+ *Output Generation* (Proceeds)
+</think>
+</think>
+
 # Sql4j
 
 ---
@@ -57,26 +61,26 @@ where id in (:v * :ids)
 ``` java
 public interface OrderMapper {
     
-    List<Integer> getOrderIds(@Param("ids") List<Integer> ids).
+    List<Integer> getOrderIds(@Param("ids") List<Integer> ids);
     
     @Alias("queryOrderIds")
-    Integer[] getOrderIdsByVec(@Param("ids") List<Integer> ids).
+    Integer[] getOrderIdsByVec(@Param("ids") List<Integer> ids);
 
     @Alias("queryOrderIds")
-    int[] getOrderIdsByVecPrim(@Param("ids") List<Integer> ids).
+    int[] getOrderIdsByVecPrim(@Param("ids") List<Integer> ids);
 }
 ```
 
 #### Calls
 
 ``` java
-import java.util.List.
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        Sql4J sql4J = new Sql4J(dataSource, Dialect.mysql, "sql", true).
-        OrderMapper mapper = sql4J.lookup(OrderMapper.class).
-        List<Integer> ids = mapper.getOrderIds(List.of(1, 2, 3)).
+        Sql4J sql4J = new Sql4J(dataSource, Dialect.mysql, "sql", true);
+        OrderMapper mapper = sql4J.lookup(OrderMapper.class);
+        List<Integer> ids = mapper.getOrderIds(List.of(1, 2, 3));
     }
 }
 
